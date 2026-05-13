@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@400;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: #f5f0e8;
+    display: flex; justify-content: center; align-items: flex-start;
+    padding: 20px;
+    color: #1a1a2e;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    background: #fff;
+    padding: 14mm 14mm 12mm;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Decorative top bar */
+  .top-bar {
+    height: 6px;
+    background: linear-gradient(90deg, #2d1b69, #7b3f00, #1a472a, #6b1a1a);
+    margin: -14mm -14mm 10px;
+    width: calc(100% + 28mm);
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2.5px solid #2d1b69;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #2d1b69;
+    line-height: 1;
+  }
+
+  header .meta {
+    font-size: 9.5px;
+    color: #666;
+    text-align: right;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .card {
+    border-radius: 4px;
+    padding: 8px 10px;
+    border-left: 4px solid;
+  }
+
+  .c-purple { border-color: #2d1b69; background: #f0edf9; }
+  .c-brown  { border-color: #7b3f00; background: #fdf5ec; }
+  .c-green  { border-color: #1a472a; background: #edf5ef; }
+  .c-red    { border-color: #6b1a1a; background: #fdecea; }
+  .c-teal   { border-color: #145a5a; background: #edf5f5; }
+  .c-gold   { border-color: #8b6914; background: #fdf8ec; }
+
+  .card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  .c-purple h2 { color: #2d1b69; }
+  .c-brown  h2 { color: #7b3f00; }
+  .c-green  h2 { color: #1a472a; }
+  .c-red    h2 { color: #6b1a1a; }
+  .c-teal   h2 { color: #145a5a; }
+  .c-gold   h2 { color: #8b6914; }
+
+  .card p, .card li { font-size: 8.5px; line-height: 1.45; color: #333; }
+  .card ul { padding-left: 10px; }
+  .card li { margin-bottom: 1.5px; }
+
+  .tag {
+    display: inline-block;
+    font-size: 7.5px;
+    font-weight: 600;
+    padding: 1px 5px;
+    border-radius: 10px;
+    margin: 1px 2px 1px 0;
+    color: #fff;
+  }
+
+  .tag-purple { background: #2d1b69; }
+  .tag-brown  { background: #7b3f00; }
+  .tag-green  { background: #1a472a; }
+  .tag-red    { background: #6b1a1a; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 900;
+    color: #fff;
+    background: #2d1b69;
+    padding: 3px 10px;
+    border-radius: 3px;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  .section-title.brown { background: #7b3f00; }
+  .section-title.green { background: #1a472a; }
+  .section-title.red   { background: #6b1a1a; }
+
+  .timeline {
+    display: flex;
+    gap: 0;
+    margin-bottom: 8px;
+    align-items: stretch;
+  }
+
+  .tl-item {
+    flex: 1;
+    padding: 5px 7px;
+    font-size: 7.8px;
+    border-top: 3px solid;
+    position: relative;
+  }
+
+  .tl-item:nth-child(1) { border-color: #2d1b69; background: #f0edf9; }
+  .tl-item:nth-child(2) { border-color: #7b3f00; background: #fdf5ec; }
+  .tl-item:nth-child(3) { border-color: #1a472a; background: #edf5ef; }
+  .tl-item:nth-child(4) { border-color: #6b1a1a; background: #fdecea; }
+  .tl-item:nth-child(5) { border-color: #145a5a; background: #edf5f5; }
+
+  .tl-item .date {
+    font-weight: 700;
+    font-size: 9px;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .footer-bar {
+    height: 4px;
+    background: linear-gradient(90deg, #2d1b69, #7b3f00, #1a472a, #6b1a1a);
+    margin: 8px -14mm -12mm;
+    width: calc(100% + 28mm);
+  }
+
+  .two-col { columns: 2; column-gap: 10px; font-size: 8.5px; }
+  .two-col li { margin-bottom: 2px; break-inside: avoid; }
+
+  strong { font-weight: 600; }
+  em { font-style: italic; color: #555; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top-bar"></div>
+
+  <header>
+    <div>
+      <h1>📜 Revisão — História 2º Ano</h1>
+      <div style="font-size:9px;color:#555;margin-top:2px;">Fontes Históricas · Teorias · Transição Idade Média → Modernidade · Renascimentos</div>
+    </div>
+    <div class="meta">Cap. 1 e 4 &nbsp;|&nbsp; Prof. Mateus Fiorentini</div>
+  </header>
+
+  <!-- BLOCO 1: FONTES + TEORIAS -->
+  <div class="section-title">① Fontes Históricas &amp; Teorias da História</div>
+  <div class="grid" style="margin-bottom:8px;">
+
+    <div class="card c-purple">
+      <h2>O que é História?</h2>
+      <ul>
+        <li><strong>Passado ≠ História</strong> — o passado é o que aconteceu; história é o estudo crítico dele com fontes e métodos.</li>
+        <li>Relaciona-se com: Sociologia, Antropologia, Arqueologia, Economia, Direito, Ciência Política.</li>
+        <li>Documento histórico = qualquer vestígio que permita reconstruir o passado.</li>
+      </ul>
+    </div>
+
+    <div class="card c-brown">
+      <h2>Tipos de Fontes</h2>
+      <ul>
+        <li><strong>Escritas:</strong> cartas, bíblias, manuscritos, leis</li>
+        <li><strong>Materiais:</strong> ferramentas, armas, ossos, objetos</li>
+        <li><strong>Iconográficas:</strong> pinturas, gravuras, fotografias</li>
+        <li><strong>Orais:</strong> tradições, relatos, cantos</li>
+      </ul>
+      <p style="margin-top:4px;font-style:italic;">Toda fonte deve ser <strong>contextualizada e criticada</strong>.</p>
+    </div>
+
+    <div class="card c-green">
+      <h2>Correntes Historiográficas</h2>
+      <ul>
+        <li><strong>Positivismo</strong> (Comte) — fatos objetivos, "história dos grandes homens"</li>
+        <li><strong>Marxismo</strong> (Marx) — luta de classes como motor da história</li>
+        <li><strong>Annales</strong> (Bloch, Febvre, Braudel, Le Goff) — história total, temporalidades, mentalidades, imaginário</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- BLOCO 2: CRISE DO FEUDALISMO / TRANSIÇÃO -->
+  <div class="section-title brown">② Crise do Feudalismo → Transição para a Modernidade</div>
+
+  <div style="margin-bottom:6px;">
+    <div class="timeline">
+      <div class="tl-item">
+        <span class="date">Séc. XIV</span>
+        <strong>Peste Negra</strong><br>matou ~1/3 da Europa → crise demográfica e feudal
+      </div>
+      <div class="tl-item">
+        <span class="date">Séc. XIV–XV</span>
+        <strong>Renascimento</strong><br>urbano e comercial; rotas, feiras, burgos
+      </div>
+      <div class="tl-item">
+        <span class="date">1337–1453</span>
+        <strong>Guerra dos 100 Anos</strong><br>fortalece monarquias; enfraquece nobreza feudal
+      </div>
+      <div class="tl-item">
+        <span class="date">1453</span>
+        <strong>Queda de Constantinopla</strong><br>turcos bloqueiam rotas; impulsionam navegações
+      </div>
+      <div class="tl-item">
+        <span class="date">Séc. XV–XVI</span>
+        <strong>Grandes Navegações</strong><br>Portugal e Espanha lideram expansão marítima
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:8px;">
+    <div class="card c-teal">
+      <h2>Portugal: Dinastia de Avis (1385–1580)</h2>
+      <ul>
+        <li>Revolução de Avis (1383–85): aliança de Dom João, burguesia e povo contra Castela</li>
+        <li>Impulso ao capitalismo comercial — especiarias (Índias)</li>
+        <li>1415 Ceuta → 1488 Cabo das Tormentas → 1498 Calicute (Vasco da Gama) → 1500 Cabral</li>
+        <li>Deslocamento do eixo econômico: <em>Itália → Portugal</em></li>
+        <li>Camões: <em>Os Lusíadas</em> (1572) — Renascimento português</li>
+      </ul>
+    </div>
+    <div class="card c-gold">
+      <h2>Formação dos Estados Nacionais (Absolutismo)</h2>
+      <ul>
+        <li>Idioma nacional único, burocracia, legislação única, exército nacional</li>
+        <li>Primeiros: Portugal, Espanha, França</li>
+        <li>Absolutismo = poder concentrado no rei; aliança rei–burguesia contra a nobreza feudal</li>
+        <li>Espanha: união Isabel (Castela) + Fernando (Aragão) 1467; Inquisição; Colombo 1492</li>
+        <li>Teóricos: Maquiavel (<em>O Príncipe</em>), Bodin, Hobbes</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- BLOCO 3: RENASCIMENTOS -->
+  <div class="section-title red">③ Renascimentos — Cultural, Científico e Religioso</div>
+
+  <div class="grid" style="margin-bottom:8px;">
+    <div class="card c-purple">
+      <h2>Renascimento Cultural</h2>
+      <ul>
+        <li><strong>Humanismo</strong> — ser humano no centro (antropocentrismo vs. teocentrismo)</li>
+        <li><strong>Individualismo</strong> e racionalismo; fonte: Antiguidade Clássica</li>
+        <li><strong>Mecenato</strong> — nobres financiam artistas (ex.: família Médici em Florença)</li>
+        <li><strong>Fases:</strong> Quattrocento (séc. XIV–XV, primeiros passos); Renascimento Pleno (genialidade, perspectiva, anatomia, sfumato); Cinquecento (expansão)</li>
+        <li><strong>Artistas:</strong> Da Vinci (Mona Lisa, tinta a óleo, sfumato), Michelangelo (Capela Sistina, Pietà), Rafael (Escola de Atenas)</li>
+        <li><strong>Literatura fora da Itália:</strong> Erasmo (Elogio da Loucura), Shakespeare, Thomas Morus (Utopia), Cervantes (Dom Quixote), Camões</li>
+      </ul>
+    </div>
+    <div class="card c-brown">
+      <h2>Renascimento Científico</h2>
+      <ul>
+        <li>Ruptura com explicações supersticiosas → método científico</li>
+        <li><strong>Roger Bacon</strong> — valorização da Matemática</li>
+        <li><strong>Francis Bacon</strong> — método indutivo; experiência = chave para entender a natureza</li>
+        <li><strong>Copérnico</strong> — heliocentrismo (Sol no centro)</li>
+        <li><strong>Galileu</strong> — reafirmou heliocentrismo; desenvolveu matemática e física; condenado pela Inquisição</li>
+      </ul>
+    </div>
+    <div class="card c-red">
+      <h2>Reforma Religiosa (Séc. XVI)</h2>
+      <ul>
+        <li><strong>Contexto:</strong> humanismo + burguesia + Estados Nacionais questionam a Igreja</li>
+        <li><strong>Luteranismo</strong> — Lutero (95 Teses, 1517); crítica às indulgências, simonia, corrupção; salvação pela fé; apoio dos príncipes alemães</li>
+        <li><strong>Calvinismo</strong> — Calvino (Suíça/França); predestinação; defesa do comércio → ética protestante e capitalismo</li>
+        <li><strong>Anglicanismo</strong> — Henrique VIII (1534); Ato de Supremacia; motivação política</li>
+        <li><strong>Contrarreforma</strong> — Concílio de Trento (1545); Inquisição; Index; Jesuítas (Inácio de Loyola); Arte Barroca</li>
+        <li><em>Consequência:</em> fim da unidade cristã; guerras religiosas; disputa por fiéis no mundo</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DICAS RÁPIDAS -->
+  <div style="background:#f0edf9;border-radius:4px;padding:7px 10px;border:1px solid #c5b8e8;">
+    <span style="font-family:'Playfair Display',serif;font-size:10.5px;font-weight:700;color:#2d1b69;">⚡ Palavras-chave para a prova:</span>
+    <div style="margin-top:4px;line-height:1.6;">
+      <span class="tag tag-purple">Antropocentrismo</span>
+      <span class="tag tag-purple">Humanismo</span>
+      <span class="tag tag-purple">Mecenato</span>
+      <span class="tag tag-purple">Quattrocento</span>
+      <span class="tag tag-purple">Sfumato</span>
+      <span class="tag tag-brown">Indulgências</span>
+      <span class="tag tag-brown">Simonia</span>
+      <span class="tag tag-brown">95 Teses</span>
+      <span class="tag tag-brown">Predestinação</span>
+      <span class="tag tag-brown">Ato de Supremacia</span>
+      <span class="tag tag-green">Feudalismo</span>
+      <span class="tag tag-green">Peste Negra</span>
+      <span class="tag tag-green">Renascimento Comercial</span>
+      <span class="tag tag-green">Capitalismo Comercial</span>
+      <span class="tag tag-red">Heliocentrismo</span>
+      <span class="tag tag-red">Método Indutivo</span>
+      <span class="tag tag-red">Positivismo</span>
+      <span class="tag tag-red">Annales</span>
+      <span class="tag tag-red">Absolutismo</span>
+    </div>
+  </div>
+
+  <div class="footer-bar"></div>
+</div>
+</body>
+</html>
